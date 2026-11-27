@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Redirecionando…</title>
+<script>
+// Atalho: troque "www.chess.com" pelo endereço do site -> cai aqui e redireciona para a revisão.
+(function () {
+  var p = location.pathname, i = p.search(/\/(game|analysis)\//);
+  if (i >= 0) location.replace(p.slice(0, i + 1) + '?link=' + encodeURIComponent('https://www.chess.com' + p.slice(i)));
+  else location.replace(p.slice(0, p.indexOf('/', 1) + 1) || '/');
+})();
+</script></head><body></body></html>

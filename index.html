@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AssistChess — Revisão de Partidas</title>
+<meta name="description" content="Cole o link da sua partida do chess.com e veja a revisão completa com Stockfish: precisão, capivaradas, melhores lances.">
+<link rel="icon" href="pieces/wN.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="top">
+  <a class="logo" href="./"><img src="pieces/wN.svg" alt=""> Assist<span>Chess</span></a>
+  <div class="topsearch" id="topSearch" hidden>
+    <input id="topLink" placeholder="Cole outro link do chess.com…">
+    <button class="btn green sm" id="topGo">Analisar</button>
+  </div>
+</nav>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="home">
+  <div class="hero">
+    <h1>AssistChess</h1>
+    <p>Seu assistente de xadrez: cole o link da partida do chess.com e veja onde você errou, igual à revisão do chess.com — de graça, com Stockfish 19.</p>
+    <div class="searchbox">
+      <input id="link" placeholder="https://www.chess.com/game/live/…" autocomplete="off" spellcheck="false">
+      <button class="btn green big" id="go">Analisar</button>
+    </div>
+    <div class="row2">
+      <label>Seu nick no chess.com <input id="nick" placeholder="ex.: YELXET" autocomplete="off" spellcheck="false"></label>
+      <label>Análise
+        <select id="depth">
+          <option value="12">⚡ Rápida (~3 s)</option>
+          <option value="16" selected>Padrão (~5 s)</option>
+          <option value="22">🔬 Profunda (~15 s)</option>
+        </select>
+      </label>
+      <button class="btn ghost" id="pgnToggle">Colar PGN</button>
+    </div>
+    <div id="pgnBox" hidden>
+      <textarea id="pgn" placeholder="Cole o PGN aqui…" spellcheck="false"></textarea>
+      <button class="btn green" id="goPgn">Analisar PGN</button>
+    </div>
+    <p class="hint">💡 Atalho: no link do chess.com, troque <code>www.chess.com</code> pelo endereço deste site — ex.: <code id="shortcutEx"></code></p>
+  </div>
+  <div class="recent card">
+    <div class="recentHead"><h2>Suas partidas recentes</h2><button class="btn ghost sm" id="loadRecent">Atualizar</button></div>
+    <div id="recentList" class="glist"><div class="empty">Digite seu nick acima para ver suas partidas.</div></div>
+  </div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section id="review" class="review" hidden>
+  <div class="boardArea">
+    <div class="pbar" id="pTop"></div>
+    <div class="boardRow">
+      <div class="evalbar" id="evalbar"><div class="evalfill" id="evalfill"></div><span id="evaltxt"></span></div>
+      <div class="boardBox"><svg id="board" viewBox="0 0 800 800"></svg><div id="promo" class="promo" hidden></div></div>
+    </div>
+    <div class="pbar" id="pBot"></div>
+  </div>
+
+  <aside class="panel">
+    <div class="phead"><span>⭐ AssistChess · Revisão</span><button class="iconbtn" id="flip" title="Virar tabuleiro (F)">⇅</button></div>
+    <div class="coach">
+      <div class="avatar">♞</div>
+      <div class="bubble" id="bubble"></div>
+    </div>
+    <div id="progress" class="progress" hidden><div class="pfill" id="pfill"></div><span id="ptext"></span></div>
+    <svg id="graph" class="graph"></svg>
+    <div class="tabs"><button data-tab="sum" class="on">Resumo</button><button data-tab="moves">Lances</button><button data-tab="engine">Engine</button></div>
+    <div class="tab" id="tab-sum">
+      <div class="players">
+        <div></div>
+        <div class="pname" id="sumW"></div>
+        <div class="pname" id="sumB"></div>
+        <div class="lbl">Precisão</div>
+        <div class="accbox w" id="accW">–</div>
+        <div class="accbox b" id="accB">–</div>
+      </div>
+      <div id="counts" class="counts"></div>
+      <div class="opening" id="opening"></div>
+      <button class="btn green big full" id="startReview">Iniciar revisão</button>
+    </div>
+    <div class="tab" id="tab-moves" hidden><div id="moves" class="moves"></div></div>
+    <div class="tab" id="tab-engine" hidden><div id="lines" class="lines"></div></div>
+    <div class="pfoot">
+      <button class="btn ghost" id="retry" hidden>↺ Tentar de novo</button>
+      <button class="btn ghost" id="showBest" hidden>💡 Melhor lance</button>
+      <button class="btn ghost" id="backLine" hidden>↩ Voltar à partida</button>
+      <div class="nav">
+        <button class="iconbtn" id="bStart" title="Início">⏮</button>
+        <button class="iconbtn big" id="bPrev" title="Anterior (←)">◀</button>
+        <button class="iconbtn big" id="bNext" title="Próximo (→)">▶</button>
+        <button class="iconbtn" id="bEnd" title="Fim">⏭</button>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<div id="toast" class="toast"></div>
+<footer>Engine: Stockfish 19 (stockfish.js, GPLv3) · Peças: Colin M.L. Burnett (CC BY-SA 3.0) · Aberturas: lichess-org/chess-openings (CC0). Não é afiliado ao chess.com.</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
