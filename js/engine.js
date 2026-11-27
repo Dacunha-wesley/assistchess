@@ -38,11 +38,13 @@ export class Engine {
     this.send('setoption name MultiPV value ' + multipv);
     this.send('position fen ' + fen);
     this.send(`go depth ${depth}` + (movetime ? ` movetime ${movetime}` : ''));
-    await this.waitFor(l => l.startsWith('bestmove'));
+    const bm = await this.waitFor(l => l.startsWith('bestmove'));
     this.listeners = this.listeners.filter(x => x !== onLine);
-    return lines.filter(Boolean);
+    const out = lines.filter(Boolean); out.bestmove = (bm.split(' ')[1] || '').trim();
+    return out;
   }
   async stop() { this.send('stop'); }
+  async setOption(name, value) { await this.ready; this.send(`setoption name ${name} value ${value}`); }
   terminate() { this.w.terminate(); }
 }
 

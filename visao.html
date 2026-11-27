@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Visão do tabuleiro — AssistChess</title>
+<link rel="icon" href="pieces/wN.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="top">
+  <a class="logo" href="index.html"><img src="pieces/wN.svg" alt=""> Assist<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">🔍<span> Revisão</span></a>
+    <a href="problemas.html">🧩<span> Problemas</span></a>
+    <a href="corrida.html">⚡<span> Corrida</span></a>
+    <a href="jogar.html">🤖<span> Jogar</span></a>
+    <a href="visao.html" class="on">👁️<span> Visão</span></a>
+  </div>
+</nav>
+<section class="train">
+  <div class="boardArea">
+    <div class="boardBox"><svg id="board"></svg><div class="coordbig" id="big"></div></div>
+  </div>
+  <aside class="panel">
+    <div class="phead"><span>👁️ Visão do tabuleiro</span></div>
+    <div class="body" id="body"></div>
+  </aside>
+</section>
+<footer>Treine a localizar as casas sem pensar — ajuda a ler notação e enxergar lances mais rápido.</footer>
+<script type="module" src="js/vision.js"></script>
+</body>
+</html>

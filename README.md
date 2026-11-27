@@ -1,6 +1,6 @@
 # AssistChess ♞
 
-Revisão de partidas do chess.com com Stockfish 19 rodando no navegador — precisão, capivaradas, melhores lances, "tentar de novo".
+Treino de xadrez inspirado no chess.com: revisão de partidas com Stockfish 19 no navegador, problemas (5.000 do lichess + os seus próprios erros), corrida de problemas, jogar contra 8 bots e treino de visão do tabuleiro.
 
 **Site:** https://dacunha-wesley.github.io/assistchess/
 

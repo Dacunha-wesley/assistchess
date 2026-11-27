@@ -136,3 +136,57 @@ footer{color:var(--mut2);font-size:11px;text-align:center;padding:20px}
   .boardRow{gap:6px} .pbar{height:36px} .pbar .clk{font-size:16px;min-width:70px} .pbar .av{width:30px;height:30px}
   .hero h1{font-size:30px} .searchbox{flex-direction:column}
 }
+
+/* ---------- navegação ---------- */
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--mut);text-decoration:none;font-weight:700;padding:7px 12px;border-radius:6px;font-size:15px;display:flex;gap:6px;align-items:center}
+.links a:hover{background:#ffffff10;color:#fff}
+.links a.on{color:#fff;background:#ffffff14}
+
+/* ---------- páginas de treino ---------- */
+.train{display:flex;gap:20px;justify-content:center;padding:14px;align-items:flex-start}
+.panel .body{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.bigstat{display:flex;align-items:center;justify-content:center;gap:10px;font-size:34px;font-weight:800}
+.bigstat small{font-size:14px;color:var(--mut);font-weight:600}
+.delta{font-size:16px;font-weight:800;padding:2px 8px;border-radius:6px}
+.delta.up{background:#81b64c33;color:#9fd36a} .delta.down{background:#fa412d33;color:#ff7769}
+.banner{border-radius:10px;padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;font-size:17px}
+.banner.turn{background:#ffffff10}
+.banner.ok{background:#81b64c;color:#fff} .banner.bad{background:#fa412d;color:#fff} .banner.info{background:#3a5a8a;color:#fff}
+.banner .kd{width:26px;height:26px;border-radius:4px;flex:none}
+.kd.w{background:#fff;border:1px solid #aaa} .kd.b{background:#1c1b19;border:1px solid #666}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#ffffff12;border:1px solid transparent;border-radius:16px;padding:4px 10px;font-size:13px;cursor:pointer;color:#ddd}
+.chip.on{background:var(--green);color:#fff}
+.chip:hover{border-color:#ffffff40}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btnrow .btn{flex:1}
+.seg{display:flex;background:#1e1d1b;border-radius:8px;padding:3px;gap:3px}
+.seg button{flex:1;background:none;border:0;color:var(--mut);padding:8px;border-radius:6px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--panel2);color:#fff}
+.hist{display:flex;gap:4px;flex-wrap:wrap}
+.hist span{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff}
+.hist .ok{background:var(--green)} .hist .bad{background:#fa412d}
+.muted{color:var(--mut);font-size:13px}
+.bots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bot{background:#ffffff0a;border:2px solid transparent;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer}
+.bot:hover{background:#ffffff14}
+.bot.on{border-color:var(--green);background:#81b64c22}
+.bot .em{font-size:30px}
+.bot .bn{font-weight:800;font-size:14px}
+.bot .be{color:var(--mut);font-size:12px}
+.timer{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
+.strikes{display:flex;justify-content:center;gap:10px;font-size:26px}
+.strikes span{opacity:.25} .strikes span.x{opacity:1}
+.overlay{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:6;border-radius:3px}
+.overlay .card{text-align:center;max-width:80%;display:flex;flex-direction:column;gap:12px}
+.coordbig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--bs)/4);font-weight:900;color:#fff;text-shadow:0 4px 20px #000;pointer-events:none;opacity:.9}
+@media (max-width:1000px){ .train{flex-direction:column;align-items:center;padding:6px} .links a{padding:6px 8px;font-size:13px} .links a span{display:none} }
+
+.trainCards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tcard{background:var(--panel);border-radius:12px;padding:16px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:4px;transition:transform .12s,background .12s}
+.tcard:hover{transform:translateY(-2px);background:#2f2d2a}
+.tcard .ti{font-size:30px}
+.tcard b{font-size:17px}
+.tcard span{color:var(--mut);font-size:13px}
+@media (max-width:1000px){.trainCards{grid-template-columns:1fr 1fr}}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Problemas — AssistChess</title>
+<link rel="icon" href="pieces/wN.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="top">
+  <a class="logo" href="index.html"><img src="pieces/wN.svg" alt=""> Assist<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">🔍<span> Revisão</span></a>
+    <a href="problemas.html" class="on">🧩<span> Problemas</span></a>
+    <a href="corrida.html">⚡<span> Corrida</span></a>
+    <a href="jogar.html">🤖<span> Jogar</span></a>
+    <a href="visao.html">👁️<span> Visão</span></a>
+  </div>
+</nav>
+<section class="train">
+  <div class="boardArea">
+    <div class="boardBox"><svg id="board"></svg></div>
+  </div>
+  <aside class="panel">
+    <div class="phead"><span>🧩 Problemas</span><button class="iconbtn" id="flip" title="Virar">⇅</button></div>
+    <div class="body">
+      <div class="seg" id="modes">
+        <button data-m="rated" class="on">Classificados</button>
+        <button data-m="theme">Por tema</button>
+        <button data-m="mine">Meus erros</button>
+      </div>
+      <div id="modeBox"></div>
+      <div class="banner turn" id="banner">Carregando problemas…</div>
+      <div id="extra"></div>
+      <div class="btnrow" id="actions">
+        <button class="btn ghost" id="hint">💡 Dica</button>
+        <button class="btn ghost" id="solution">👁 Solução</button>
+        <button class="btn ghost" id="retryBtn" hidden>↺ Tentar de novo</button>
+      </div>
+      <button class="btn green big full" id="next">Próximo problema ▶</button>
+      <div id="lines" class="lines"></div>
+    </div>
+  </aside>
+</section>
+<div id="toast" class="toast"></div>
+<footer>Problemas: banco de puzzles do lichess.org (CC0) · Engine: Stockfish 19 (GPLv3) · Peças: Colin M.L. Burnett (CC BY-SA 3.0)</footer>
+<script type="module" src="js/puzzles.js"></script>
+</body>
+</html>

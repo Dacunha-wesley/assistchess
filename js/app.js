@@ -2,6 +2,7 @@ import { Chess } from '../lib/chess.js';
 import { Engine, EnginePool } from './engine.js';
 import { classify, TAGS, ORDEM, winp, evalTxt, pvSan, NOME } from './analysis.js';
 import { fromPGN, fromLink, fromPub, listGames, parseLink, hasLocalServer } from './games.js';
+import { addMistakesFromReview } from './themes.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -50,7 +51,7 @@ function drawBoard({ fen, last = null, tag = null, arrows = [], targets = [], hi
   const c = new Chess(fen); if (c.inCheck()) { const k = Object.entries(P).find(([q, p]) => p === (c.turn() === 'w' ? 'K' : 'k')); if (k) { const [x, y] = sqXY(k[0]); s += `<circle cx="${x + 50}" cy="${y + 50}" r="48" fill="url(#chk)"/>`; } }
   for (let i = 0; i < 8; i++) {
     const file = String.fromCharCode(97 + (flipped ? 7 - i : i)), rank = flipped ? i + 1 : 8 - i;
-    s += `<text x="${i * 100 + 95}" y="794" font-size="17" font-weight="700" text-anchor="end" fill="${i % 2 ? 'var(--light)' : 'var(--dark)'}">${file}</text>`;
+    s += `<text x="${i * 100 + 95}" y="794" font-size="17" font-weight="700" text-anchor="end" fill="${i % 2 ? 'var(--dark)' : 'var(--light)'}">${file}</text>`;
     s += `<text x="4" y="${i * 100 + 19}" font-size="17" font-weight="700" fill="${i % 2 ? 'var(--light)' : 'var(--dark)'}">${rank}</text>`;
   }
   for (const [sq, p] of Object.entries(P)) { if (sq === hide) continue; const [x, y] = sqXY(sq); s += `<image x="${x}" y="${y}" width="100" height="100" href="${PIECE_IMG(p)}"/>`; }
@@ -310,7 +311,7 @@ async function analyze(game) {
   const n = nick().toLowerCase(); flipped = (G.headers.Black || '').toLowerCase() === n;
   showReview(); setTab('sum'); renderMoves(); render();
   $('#accW').textContent = '…'; $('#accB').textContent = '…'; $('#counts').innerHTML = ''; $('#opening').textContent = '';
-  if (G.link) history.replaceState(null, '', '?link=' + encodeURIComponent(G.link));
+  if (G.link) history.replaceState(null, '', '?link=' + encodeURIComponent(G.link)); else history.replaceState(null, '', location.pathname);
   const depth = +$('#depth').value; const key = cacheKey(G, depth);
   const movetime = { 12: 0, 16: 400, 22: 1200 }[depth] || 0;
   if (!OPENINGS) OPENINGS = await fetch('lib/openings.json').then(r => r.json()).catch(() => ({}));
@@ -331,6 +332,7 @@ async function analyze(game) {
     try { localStorage.setItem(key, JSON.stringify(lines)); } catch { pruneCache(); try { localStorage.setItem(key, JSON.stringify(lines)); } catch { } }
   }
   R = classify(G, lines, OPENINGS);
+  try { const nAdd = addMistakesFromReview(G, R, nick()); if (nAdd) toast(`🧩 ${nAdd} erro(s) seus viraram problemas em <a href="problemas.html?modo=mine">Problemas → Meus erros</a>.`); } catch (e) { console.warn(e); }
   renderSummary(); renderMoves(); render();
 }
 function pruneCache() { const ks = Object.keys(localStorage).filter(k => k.startsWith('rv2:')); ks.slice(0, Math.ceil(ks.length / 2)).forEach(k => localStorage.removeItem(k)); }
@@ -387,6 +389,7 @@ $('#recentList').addEventListener('click', e => { const el = e.target.closest('.
   const q = new URLSearchParams(location.search);
   const fromPath = /^\/(game|analysis)\//.test(location.pathname) ? 'https://www.chess.com' + location.pathname : null;
   const link = q.get('link') || fromPath;
+  if (q.get('pgn') === 'jogo') { const pg = localStorage.getItem('ac_pendingPgn'); if (pg) { history.replaceState(null, '', location.pathname); runInput(pg); } }
   if (link) { $('#link').value = link; $('#topLink').value = link; runInput(link); }
   if (nick()) loadRecent();
   setTimeout(() => { if (!pool) pool = new EnginePool(EnginePool.size()); }, 300);  // pré-carrega os motores

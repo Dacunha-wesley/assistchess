@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Jogar contra o computador — AssistChess</title>
+<link rel="icon" href="pieces/wN.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="top">
+  <a class="logo" href="index.html"><img src="pieces/wN.svg" alt=""> Assist<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">🔍<span> Revisão</span></a>
+    <a href="problemas.html">🧩<span> Problemas</span></a>
+    <a href="corrida.html">⚡<span> Corrida</span></a>
+    <a href="jogar.html" class="on">🤖<span> Jogar</span></a>
+    <a href="visao.html">👁️<span> Visão</span></a>
+  </div>
+</nav>
+<section class="train">
+  <div class="boardArea">
+    <div class="pbar" id="pTop"></div>
+    <div class="boardRow">
+      <div class="evalbar" id="evalbar"><div class="evalfill" id="evalfill" style="height:50%"></div><span id="evaltxt"></span></div>
+      <div class="boardBox"><svg id="board"></svg><div class="overlay" id="ov" hidden><div class="card" id="ovCard"></div></div></div>
+    </div>
+    <div class="pbar" id="pBot"></div>
+  </div>
+  <aside class="panel">
+    <div class="phead"><span>🤖 Jogar contra o computador</span><button class="iconbtn" id="flip" title="Virar">⇅</button></div>
+    <div class="body" id="body"></div>
+  </aside>
+</section>
+<div id="toast" class="toast"></div>
+<footer>Engine: Stockfish 19 (stockfish.js, GPLv3) · Peças: Colin M.L. Burnett (CC BY-SA 3.0)</footer>
+<script type="module" src="js/play.js"></script>
+</body>
+</html>

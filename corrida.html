@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Corrida de Problemas — AssistChess</title>
+<link rel="icon" href="pieces/wN.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="top">
+  <a class="logo" href="index.html"><img src="pieces/wN.svg" alt=""> Assist<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">🔍<span> Revisão</span></a>
+    <a href="problemas.html">🧩<span> Problemas</span></a>
+    <a href="corrida.html" class="on">⚡<span> Corrida</span></a>
+    <a href="jogar.html">🤖<span> Jogar</span></a>
+    <a href="visao.html">👁️<span> Visão</span></a>
+  </div>
+</nav>
+<section class="train">
+  <div class="boardArea">
+    <div class="boardBox"><svg id="board"></svg><div class="overlay" id="ov" hidden><div class="card" id="ovCard"></div></div></div>
+  </div>
+  <aside class="panel">
+    <div class="phead"><span>⚡ Corrida de Problemas</span></div>
+    <div class="body" id="body"></div>
+  </aside>
+</section>
+<div id="toast" class="toast"></div>
+<footer>Problemas: banco de puzzles do lichess.org (CC0) · Peças: Colin M.L. Burnett (CC BY-SA 3.0)</footer>
+<script type="module" src="js/rush.js"></script>
+</body>
+</html>
