@@ -305,6 +305,7 @@ async function retryCheck(u, san, fenAfter) {
 /* ======================= análise ======================= */
 function cacheKey(game, depth) { return `rv2:${game.id || game.fens.join('|').length + ':' + game.moves.map(m => m.uci).join('').slice(0, 200)}:${depth}`; }
 function showReview() { $('#home').hidden = true; $('#review').hidden = false; $('#topSearch').hidden = false; sizeBoard(); }
+function showHome() { $('#home').hidden = false; $('#review').hidden = true; $('#topSearch').hidden = true; }
 
 async function analyze(game) {
   const token = ++runToken; G = game; R = null; cur = 0; mode = 'main'; VAR = null; RETRY = null; sel = null; liveFen = null;
@@ -346,7 +347,7 @@ async function runInput(text) {
     $('#go').disabled = true; $('#go').textContent = 'Buscando…';
     const g = await fromLink(text, nick(), msg => { $('#go').textContent = '…'; });
     await analyze(g);
-  } catch (e) { toast(e.message); console.error(e); }
+  } catch (e) { toast(e.message); console.error(e); if (/nick/i.test(e.message)) { showHome(); const n = $('#nick'); n.focus(); n.style.borderColor = '#fa412d'; setTimeout(() => n.style.borderColor = '', 3000); } }
   finally { $('#go').disabled = false; $('#go').textContent = 'Analisar'; }
 }
 $('#go').onclick = () => runInput($('#link').value);
@@ -360,10 +361,11 @@ $('#depth').onchange = () => localStorage.setItem('depth', $('#depth').value);
 /* ======================= partidas recentes ======================= */
 let RECENT = [];
 async function loadRecent() {
-  const u = nick(); if (!u) return; localStorage.setItem('nick', u);
+  const u = nick(); if (!u) { $('#recentList').innerHTML = '<div class="empty">Digite seu nick acima para ver suas partidas.</div>'; return; } localStorage.setItem('nick', u);
+  const myTok = (loadRecent.tok = (loadRecent.tok || 0) + 1);
   $('#recentList').innerHTML = '<div class="empty">Carregando partidas…</div>';
   try {
-    RECENT = (await listGames(u)).slice(0, 40);
+    const got = (await listGames(u)).slice(0, 40); if (myTok !== loadRecent.tok) return; RECENT = got;
     const tcI = { bullet: '⚡', blitz: '🔥', rapid: '⏱️', daily: '☀️' };
     const DR = ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'];
     $('#recentList').innerHTML = RECENT.length ? RECENT.map((g, i) => {
@@ -374,10 +376,13 @@ async function loadRecent() {
       const opn = (g.eco || '').split('/').pop().replace(/-/g, ' ').slice(0, 42);
       return `<div class="g" data-i="${i}"><div class="tc">${tcI[g.time_class] || '♟'}</div><div><div class="who">${meW ? '⚪' : '⚫'} vs ${op.username} <small>(${op.rating})</small></div><div class="meta">${d} · ${opn}</div></div><div class="acc">${acc}</div><div class="res ${res[0]}">${res[1]}</div></div>`;
     }).join('') : '<div class="empty">Nenhuma partida nos últimos 2 meses.</div>';
-  } catch (e) { $('#recentList').innerHTML = `<div class="empty">${e.message}</div>`; }
+  } catch (e) { if (myTok !== loadRecent.tok) return; $('#recentList').innerHTML = `<div class="empty">${/não encontrado/.test(e.message) ? `Não achei o usuário <b>${u}</b> no chess.com. Confere se o nick está certo.` : e.message}</div>`; }
 }
 $('#loadRecent').onclick = loadRecent;
-$('#nick').addEventListener('change', loadRecent);
+// o nick é salvo e as partidas aparecem enquanto você digita (sem precisar sair do campo)
+let nickT = null;
+$('#nick').addEventListener('input', () => { localStorage.setItem('nick', nick()); clearTimeout(nickT); if (nick().length >= 3) nickT = setTimeout(loadRecent, 700); });
+$('#nick').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(nickT); loadRecent(); } });
 $('#recentList').addEventListener('click', e => { const el = e.target.closest('.g'); if (el) analyze(fromPub(RECENT[+el.dataset.i])); });
 
 /* ======================= início ======================= */

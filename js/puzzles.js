@@ -133,6 +133,7 @@ function renderMode() {
   document.querySelectorAll('#modeBox .chip[data-t]').forEach(c => c.onclick = () => { theme = c.dataset.t; LS.set('ac_ptheme', theme); next(); });
   document.querySelectorAll('#diff button').forEach(b => b.onclick = () => { diff = +b.dataset.d; LS.set('ac_pdiff', diff); next(); });
   const g = $('#gen'); if (g) g.onclick = genMine;
+  const ni = $('#nickIn'); if (ni) { ni.oninput = () => localStorage.setItem('nick', ni.value.trim()); ni.onkeydown = e => { if (e.key === 'Enter') genMine(); }; }
 }
 
 async function genMine() {
